@@ -25,7 +25,7 @@ export class SiswaService {
     return `T-${seq}`;
   }
 
-  public cari(query: string = '', kelasId?: number, status?: StatusSiswa): Result<Siswa[]> {
+  public cari(query: string = '', kelasId?: number, status?: StatusSiswa, batas = 100): Result<Siswa[]> {
     const db = getDb();
     const conditions: string[] = [];
     const params: unknown[] = [];
@@ -66,8 +66,8 @@ export class SiswaService {
         LEFT JOIN kelas k ON k.id = p.kelas_id
         ${whereClause}
         ORDER BY s.nama ASC
-        LIMIT 100
-      `).all(...params) as Siswa[];
+        LIMIT ?
+      `).all(...params, batas) as Siswa[];
 
       return { ok: true, data: rows };
     } catch {

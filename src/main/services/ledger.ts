@@ -578,7 +578,10 @@ export class LedgerService {
   }
 
   /**
-   * CAP-10: Riwayat transaksi (buku besar)
+   * CAP-10: Riwayat transaksi (buku besar).
+   * `saldo_setelah` pada tabel adalah snapshot saat transaksi ditambahkan. Untuk tampilan
+   * riwayat, saldo dihitung ulang berdasarkan tanggal kejadian lalu ID agar transaksi lampau
+   * yang baru dicatat tidak merusak saldo berjalan kronologis.
    */
   public riwayat(filter: RiwayatFilter): Result<Transaksi[]> {
     const db = getDb();
@@ -611,16 +614,50 @@ export class LedgerService {
 
     try {
       const rows = db.prepare(`
+        WITH transaksi_berjalan AS (
+          SELECT
+            t.id,
+            t.nomor_bukti,
+            t.siswa_id,
+            t.kelas_id,
+            t.tanggal,
+            t.jenis,
+            t.nilai,
+            SUM(t.nilai) OVER (
+              PARTITION BY t.siswa_id
+              ORDER BY t.tanggal ASC, t.id ASC
+              ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+            ) AS saldo_berjalan,
+            t.keterangan,
+            t.membalik_id,
+            t.impor_id,
+            t.dibuat_pada,
+            s.nama AS siswa_nama,
+            s.nomor AS siswa_nomor,
+            k.nama AS kelas_nama
+          FROM transaksi t
+          JOIN siswa s ON s.id = t.siswa_id
+          LEFT JOIN kelas k ON k.id = t.kelas_id
+        )
         SELECT
-          t.*,
-          s.nama AS siswa_nama,
-          s.nomor AS siswa_nomor,
-          k.nama AS kelas_nama
-        FROM transaksi t
-        JOIN siswa s ON s.id = t.siswa_id
-        LEFT JOIN kelas k ON k.id = t.kelas_id
+          t.id,
+          t.nomor_bukti,
+          t.siswa_id,
+          t.kelas_id,
+          t.tanggal,
+          t.jenis,
+          t.nilai,
+          t.saldo_berjalan AS saldo_setelah,
+          t.keterangan,
+          t.membalik_id,
+          t.impor_id,
+          t.dibuat_pada,
+          t.siswa_nama,
+          t.siswa_nomor,
+          t.kelas_nama
+        FROM transaksi_berjalan t
         ${whereClause}
-        ORDER BY t.id DESC
+        ORDER BY t.tanggal DESC, t.id DESC
         LIMIT ?
       `).all(...params, limit) as Transaksi[];
 

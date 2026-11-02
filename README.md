@@ -34,17 +34,23 @@ Syarat: **Node 22** (lihat `.nvmrc`) dan npm.
 
 ```bash
 npm install
+npm run dev            # membuka Electron + Vite dalam mode pengembangan
+```
+
+`npm run dev` memakai folder data terisolasi `.pundi-dev-data/`, menyiapkan binary `better-sqlite3` untuk Electron, membangun main/preload, lalu membuka aplikasi dengan Vite. Tutup jendela Electron untuk menghentikan sesi dev.
+
+Untuk menjalankan build lokal tanpa server Vite:
+
+```bash
 npm run build          # membangun renderer dan main/preload
 npx electron .         # menjalankan aplikasi
 ```
 
-Data tersimpan di folder data pengguna Electron (`Pundi/pundi.sqlite`). Untuk mencoba tanpa menyentuh data asli, jalankan dengan folder lain:
+Build lokal menyimpan data di folder data pengguna Electron (`Pundi/pundi.sqlite`). Untuk mencoba tanpa menyentuh data asli, jalankan dengan folder lain:
 
 ```bash
 npx electron . --user-data-dir=<folder-percobaan>
 ```
-
-`npm run dev` hanya menjalankan renderer (Vite) di browser, tanpa Electron dan tanpa basis data.
 
 ## Perintah
 

@@ -6,7 +6,7 @@ Status: Draf 0.1 — 30 September 2026. Memenuhi [PRD](PRD.md). Basis data: **SQ
 
 - **Buku besar tambah-saja.** Transaksi tidak pernah diubah atau dihapus; koreksi berupa transaksi pembalik. Ditegakkan dengan pemicu (trigger) di basis data, bukan hanya di kode.
 - **Uang = bilangan bulat rupiah** (`INTEGER`). Tidak ada `REAL`/`float` untuk nominal.
-- **Saldo diturunkan.** Kebenaran saldo = penjumlahan `nilai` transaksi per siswa. Kolom `saldo_setelah` adalah salinan untuk verifikasi dan cetak, dan diperiksa oleh CAP-17.
+- **Saldo diturunkan.** Kebenaran saldo = penjumlahan `nilai` transaksi per siswa. Kolom `saldo_setelah` adalah snapshot saat transaksi ditambahkan untuk verifikasi dan struk; riwayat/laporan menghitung ulang saldo berjalan berdasarkan `tanggal`, lalu `id`, agar transaksi bertanggal lampau tetap tampil kronologis. Snapshot diperiksa oleh CAP-17.
 - **Tahun ajaran dan kelas** dimodelkan, sehingga kenaikan kelas tidak menghapus riwayat.
 - Migrasi hanya maju, berkas SQL bernomor, cadangkan basis data sebelum migrasi.
 

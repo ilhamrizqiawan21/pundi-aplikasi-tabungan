@@ -1,6 +1,6 @@
 # Daftar Periksa Pengujian Installer Windows (F7-7)
 
-> Dokumen ini disiapkan untuk **pemilik proyek** guna memverifikasi installer Windows (`Pundi-Setup-0.2.0.exe`) pada komputer bersih (clean machine).
+> Dokumen ini disiapkan untuk **pemilik proyek** guna memverifikasi installer Windows (`Pundi-Setup-1.1.0.exe`) pada komputer bersih (clean machine).
 
 ---
 
@@ -8,7 +8,7 @@
 
 - **Perangkat Target**: PC / Laptop dengan Windows 10 (64-bit) atau Windows 11.
 - **Kondisi Komputer Bersih**: Komputer pengguna biasa tanpa lingkungan pengembang (tanpa Node.js, npm, Python, Git, atau Visual Studio Code terpasang).
-- **Berkas Uji**: `release/Pundi-Setup-0.2.0.exe` (atau artefak hasil CI Windows).
+- **Berkas Uji**: `release/Pundi-Setup-1.1.0.exe` (atau artefak hasil CI Windows).
 
 ---
 
@@ -16,7 +16,7 @@
 
 | No | Tahap | Langkah & Tindakan | Kriteria Sukses | Hasil (✓ / Galat) |
 |---|---|---|---|---|
-| **1** | **Pemasangan (Install)** | Jalankan `Pundi-Setup-0.2.0.exe` dengan klik dua kali. | - Wisaya (wizard) NSIS berbahasa ramah tampil.<br>- Bisa memilih direktori pemasangan.<br>- Pemasangan berjalan lancar tanpa meminta dependensi eksternal. | [ ] |
+| **1** | **Pemasangan (Install)** | Jalankan `Pundi-Setup-1.1.0.exe` dengan klik dua kali. | - Wisaya (wizard) NSIS berbahasa ramah tampil.<br>- Bisa memilih direktori pemasangan.<br>- Pemasangan berjalan lancar tanpa meminta dependensi eksternal. | [ ] |
 | **2** | **Shortcut & Ikon** | Periksa Desktop dan menu Start Windows. | - Shortcut desktop bernama **Pundi** dengan ikon resmi terbentuk.<br>- Entri menu Start Windows terbentuk dengan benar. | [ ] |
 | **3** | **Peluncuran Pertama** | Buka aplikasi Pundi dari shortcut Desktop. | - Jendela aplikasi terbuka tanpa layar putih/crash.<br>- Basis data SQLite otomatis terinisialisasi di `%APPDATA%\Pundi\pundi.sqlite`.<br>- Tampilan Beranda tampil utuh dan responsif. | [ ] |
 | **4** | **Instans Tunggal (F7-1)** | Saat aplikasi Pundi sedang aktif, klik kembali shortcut Pundi di Desktop. | - Tidak muncul jendela kedua.<br>- Jendela Pundi yang sudah terbuka langsung terfokus ke depan. | [ ] |

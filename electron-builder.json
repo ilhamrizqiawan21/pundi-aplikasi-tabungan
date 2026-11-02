@@ -10,12 +10,20 @@
     "dist-electron/**/*",
     "migrations/**/*",
     "build/icon.png",
+    "build/icon.ico",
     "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "docs/PANDUAN_PENGGUNA_PUNDI.html",
+      "to": "panduan/Panduan Pengguna Pundi.html"
+    }
   ],
   "extraMetadata": {
     "main": "dist-electron/main/index.js"
   },
   "win": {
+    "icon": "build/icon.ico",
     "target": [
       {
         "target": "nsis",

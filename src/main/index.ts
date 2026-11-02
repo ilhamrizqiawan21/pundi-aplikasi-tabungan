@@ -5,6 +5,7 @@ import { initDb, closeDb } from './db/index.js';
 import { createMainWindow, getMainWindow } from './window.js';
 import { registerIpcHandlers } from './ipc/index.js';
 import { FileLogger, pasangPenanganCrash } from './logger.js';
+import { resolvePundiAppAsset } from './security.js';
 
 import { BackupService } from './services/backup.js';
 
@@ -97,9 +98,8 @@ async function bootstrap() {
 
   // Daftarkan penanganan protokol pundi-app
   protocol.handle('pundi-app', (request) => {
-    const url = new URL(request.url);
-    const relativePath = url.pathname.replace(/^\//, '');
-    const distPath = path.join(__dirname, '../../dist', relativePath || 'index.html');
+    const distPath = resolvePundiAppAsset(request.url, path.join(__dirname, '../../dist'));
+    if (!distPath) return new Response('Not Found', { status: 404 });
     return net.fetch(pathToFileURL(distPath).toString());
   });
 

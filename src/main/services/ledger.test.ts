@@ -165,6 +165,40 @@ describe('LedgerService (Buku Besar & Properti Invarian)', () => {
     expect(ledger.getSaldoSiswa(id)).toBe(Number.MAX_SAFE_INTEGER);
   });
 
+  it('menghitung saldo berjalan berdasarkan tanggal saat transaksi lampau dicatat belakangan', () => {
+    const s = siswaSvc.simpan({ nama: 'Siswa Transaksi Lampau', status: 'aktif' });
+    if (!s.ok) throw new Error(s.pesan);
+
+    expect(ledger.setor({ siswa_id: s.data.id, nominal: 100000, tanggal: '2026-03-10' }).ok).toBe(true);
+    expect(ledger.tarik({ siswa_id: s.data.id, nominal: 40000, tanggal: '2026-03-20' }).ok).toBe(true);
+    expect(ledger.setor({ siswa_id: s.data.id, nominal: 20000, tanggal: '2026-03-05' }).ok).toBe(true);
+
+    const semua = ledger.riwayat({ siswa_id: s.data.id, semua: true });
+    expect(semua.ok).toBe(true);
+    if (!semua.ok) return;
+
+    expect(
+      [...semua.data]
+        .sort((a, b) => a.tanggal.localeCompare(b.tanggal) || a.id - b.id)
+        .map((t) => [t.tanggal, t.saldo_setelah])
+    ).toEqual([
+      ['2026-03-05', 20000],
+      ['2026-03-10', 120000],
+      ['2026-03-20', 80000],
+    ]);
+
+    const rentang = ledger.riwayat({ siswa_id: s.data.id, dari_tanggal: '2026-03-10', semua: true });
+    expect(rentang.ok).toBe(true);
+    if (rentang.ok) {
+      expect(rentang.data.map((t) => [t.tanggal, t.saldo_setelah])).toEqual([
+        ['2026-03-20', 80000],
+        ['2026-03-10', 120000],
+      ]);
+    }
+
+    expect(ledger.getSaldoSiswa(s.data.id)).toBe(80000);
+  });
+
   it('siswa lulus/keluar tidak dapat menyetor, tetapi masih dapat menarik sisa saldo', () => {
     const s = siswaSvc.simpan({ nama: 'Siswa Lulus', status: 'aktif' });
     if (!s.ok) throw new Error(s.pesan);

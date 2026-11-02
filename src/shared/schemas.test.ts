@@ -5,6 +5,7 @@ import {
   KasHarianSchema,
   BackupBuatSchema,
   PilihFileSchema,
+  SiswaCariSchema,
 } from './schemas.js';
 import { tanggalKalenderValid } from './tanggal.js';
 
@@ -39,5 +40,11 @@ describe('skema IPC', () => {
     expect(BackupBuatSchema.safeParse({ keterangan: 'x'.repeat(41) }).success).toBe(false);
     expect(PilihFileSchema.safeParse({ ekstensi: ['*'] }).success).toBe(false);
     expect(PilihFileSchema.safeParse({ ekstensi: ['xlsx', 'csv'] }).success).toBe(true);
+  });
+  it('pencarian siswa memakai batas bawaan dan batas massal yang terkontrol', () => {
+    const bawaan = SiswaCariSchema.parse({ query: '' });
+    expect(bawaan.batas).toBe(100);
+    expect(SiswaCariSchema.safeParse({ query: '', batas: 500 }).success).toBe(true);
+    expect(SiswaCariSchema.safeParse({ query: '', batas: 501 }).success).toBe(false);
   });
 });

@@ -166,6 +166,7 @@ export class LaporanService {
 
   /**
    * Slip saldo (CAP-18): saldo dan transaksi terakhir tiap siswa pada satu kelas, atau satu siswa.
+   * Saldo tiap baris dihitung kronologis, bukan memakai snapshot mentah di tabel transaksi.
    * Dua kueri saja (daftar siswa + transaksi terakhir semua siswa itu), bukan satu kueri per siswa.
    */
   public slipSaldo(filter: { kelasId?: number; siswaId?: number }): Result<ItemSlipSaldo[]> {
@@ -178,11 +179,20 @@ export class LaporanService {
 
       const ids = dipilih.map((s) => s.siswa_id);
       const rows = db.prepare(`
-        SELECT siswa_id, tanggal, jenis, nilai, saldo_setelah FROM (
-          SELECT siswa_id, tanggal, jenis, nilai, saldo_setelah, id,
-                 ROW_NUMBER() OVER (PARTITION BY siswa_id ORDER BY tanggal DESC, id DESC) AS urut
+        WITH transaksi_berjalan AS (
+          SELECT siswa_id, tanggal, jenis, nilai, id,
+                 SUM(nilai) OVER (
+                   PARTITION BY siswa_id
+                   ORDER BY tanggal ASC, id ASC
+                   ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+                 ) AS saldo_berjalan
           FROM transaksi
           WHERE siswa_id IN (${ids.map(() => '?').join(',')})
+        )
+        SELECT siswa_id, tanggal, jenis, nilai, saldo_berjalan AS saldo_setelah FROM (
+          SELECT siswa_id, tanggal, jenis, nilai, saldo_berjalan, id,
+                 ROW_NUMBER() OVER (PARTITION BY siswa_id ORDER BY tanggal DESC, id DESC) AS urut
+          FROM transaksi_berjalan
         )
         WHERE urut <= ?
         ORDER BY siswa_id, tanggal, id
@@ -329,6 +339,7 @@ export class LaporanService {
         params.push(term, term);
       }
       const where = `WHERE ${kondisi.join(' AND ')}`;
+      const whereBerjalan = where.replaceAll('s.nama', 't.siswa_nama').replaceAll('s.nomor', 't.siswa_nomor');
 
       const agg = db
         .prepare(
@@ -341,12 +352,41 @@ export class LaporanService {
 
       const baris = db
         .prepare(
-          `SELECT t.id, t.tanggal, t.nomor_bukti, s.nama AS siswa_nama, s.nomor AS siswa_nomor,
-                  k.nama AS kelas_nama, t.jenis, t.nilai, t.saldo_setelah, t.keterangan
-           FROM transaksi t
-           JOIN siswa s ON s.id = t.siswa_id
-           LEFT JOIN kelas k ON k.id = t.kelas_id
-           ${where}
+          `WITH transaksi_berjalan AS (
+             SELECT
+               t.id,
+               t.tanggal,
+               t.nomor_bukti,
+               t.siswa_id,
+               t.kelas_id,
+               t.jenis,
+               t.nilai,
+               SUM(t.nilai) OVER (
+                 PARTITION BY t.siswa_id
+                 ORDER BY t.tanggal ASC, t.id ASC
+                 ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+               ) AS saldo_berjalan,
+               t.keterangan,
+               s.nama AS siswa_nama,
+               s.nomor AS siswa_nomor,
+               k.nama AS kelas_nama
+             FROM transaksi t
+             JOIN siswa s ON s.id = t.siswa_id
+             LEFT JOIN kelas k ON k.id = t.kelas_id
+           )
+           SELECT
+             t.id,
+             t.tanggal,
+             t.nomor_bukti,
+             t.siswa_nama,
+             t.siswa_nomor,
+             t.kelas_nama,
+             t.jenis,
+             t.nilai,
+             t.saldo_berjalan AS saldo_setelah,
+             t.keterangan
+           FROM transaksi_berjalan t
+           ${whereBerjalan}
            ORDER BY t.tanggal ASC, t.id ASC
            ${batas === null ? '' : 'LIMIT ?'}`
         )

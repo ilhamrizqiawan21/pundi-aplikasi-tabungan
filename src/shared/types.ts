@@ -318,7 +318,7 @@ export interface HasilPratinjauImpor {
 // Tipe Antarmuka IPC Renderer
 export interface PundiApi {
   // Siswa
-  siswaCari: (query: string, kelasId?: number, status?: StatusSiswa) => Promise<Result<Siswa[]>>;
+  siswaCari: (query: string, kelasId?: number, status?: StatusSiswa, batas?: number) => Promise<Result<Siswa[]>>;
   siswaDetail: (id: number) => Promise<Result<Siswa>>;
   siswaSimpan: (data: {
     id?: number;

@@ -6,6 +6,8 @@ import { Modal } from './Modal.js';
 import { Button, Field } from './ui/index.js';
 import './panel-bersama.css';
 
+const BATAS_SISWA_SETORAN_MASSAL = 500;
+
 interface SetoranKelasModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -38,7 +40,7 @@ export function SetoranKelasModal({ isOpen, onClose, onSaved }: SetoranKelasModa
     setNominal({});
     setSiswaList([]);
     if (kelasId === '') return;
-    window.pundi.siswaCari('', kelasId, 'aktif').then((res) => {
+    window.pundi.siswaCari('', kelasId, 'aktif', BATAS_SISWA_SETORAN_MASSAL).then((res) => {
       if (res.ok) setSiswaList(res.data);
       else setGalat(res.pesan);
     });
@@ -83,7 +85,7 @@ export function SetoranKelasModal({ isOpen, onClose, onSaved }: SetoranKelasModa
       onSaved();
       // Muat ulang agar saldo di tabel mengikuti setoran baru
       if (kelasId !== '') {
-        const ulang = await window.pundi.siswaCari('', kelasId, 'aktif');
+        const ulang = await window.pundi.siswaCari('', kelasId, 'aktif', BATAS_SISWA_SETORAN_MASSAL);
         if (ulang.ok) setSiswaList(ulang.data);
       }
     } else {

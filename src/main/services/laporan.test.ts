@@ -56,6 +56,33 @@ describe('LaporanService.transaksi (CAP-11)', () => {
     expect(r.data).toMatchObject({ jumlah: 3, total_masuk: 45000, total_keluar: 30000, terpotong: false });
   });
 
+  it('menampilkan saldo berjalan kronologis saat ada transaksi bertanggal lampau', () => {
+    const ledger = new LedgerService();
+    expect(ledger.setor({ siswa_id: ani, nominal: 20000, tanggal: '2026-02-25' }).ok).toBe(true);
+
+    const r = laporan.transaksi({ dari: '2026-02-25', sampai: '2026-03-05' });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+
+    expect(
+      r.data.baris
+        .filter((b) => b.siswa_nama === 'Ani Fiktif')
+        .map((b) => [b.tanggal, b.saldo_setelah])
+    ).toEqual([
+      ['2026-02-25', 20000],
+      ['2026-03-01', 120000],
+      ['2026-03-02', 90000],
+      ['2026-03-05', 95000],
+    ]);
+
+    const terbatas = laporan.transaksi({ dari: '2026-03-01', sampai: '2026-03-05' });
+    expect(terbatas.ok && terbatas.data.baris.filter((b) => b.siswa_nama === 'Ani Fiktif').map((b) => b.saldo_setelah)).toEqual([
+      120000,
+      90000,
+      95000,
+    ]);
+  });
+
   it('menyaring menurut jenis dan kelas', () => {
     const tarik = laporan.transaksi({ dari: '2026-03-01', sampai: '2026-03-31', jenis: 'penarikan' });
     expect(tarik.ok && tarik.data.baris.map((b) => b.keterangan)).toEqual(['Beli buku']);

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panduan Pengguna Pundi 1.1.0</title>
+  <style>
+    :root { color-scheme: light; --ink:#1d2a24; --muted:#5c6b63; --green:#176b4d; --pale:#edf6f0; --line:#d8e2dc; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#f5f8f6; color:var(--ink); font:16px/1.62 "Segoe UI", Arial, sans-serif; }
+    main { max-width:980px; margin:0 auto; padding:42px 52px 64px; background:#fff; min-height:100vh; }
+    h1 { margin:0 0 8px; color:#10251b; font-size:34px; line-height:1.15; }
+    h2 { margin:42px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--line); color:var(--green); font-size:24px; }
+    h3 { margin:26px 0 8px; color:#245c46; font-size:19px; }
+    p { margin:9px 0 14px; }
+    .sub { margin:0 0 28px; color:var(--muted); font-size:18px; }
+    .meta { display:flex; flex-wrap:wrap; gap:8px 24px; margin:0 0 30px; color:var(--muted); font-size:14px; }
+    .intro { margin:0 0 28px; padding:18px 20px; background:var(--pale); border-left:5px solid var(--green); }
+    nav { margin:24px 0 34px; padding:18px 22px; border:1px solid var(--line); background:#fbfdfb; }
+    nav strong { color:var(--green); }
+    nav ol { columns:2; margin:8px 0 0; padding-left:24px; }
+    nav li { margin:3px 0; }
+    a { color:#145d47; }
+    table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:14px; }
+    th, td { padding:9px 11px; border:1px solid var(--line); vertical-align:top; text-align:left; }
+    th { background:#e5f1e9; color:#174d39; }
+    tr:nth-child(even) td { background:#fbfdfb; }
+    ol, ul { margin-top:7px; padding-left:28px; }
+    li { margin:4px 0; }
+    code, kbd { padding:2px 6px; border:1px solid #cad8cf; border-radius:4px; background:#f1f5f2; font-family:Consolas, monospace; font-size:.92em; }
+    .steps { counter-reset:step; list-style:none; padding-left:0; }
+    .steps li { counter-increment:step; position:relative; padding-left:40px; margin:12px 0; }
+    .steps li::before { content:counter(step); position:absolute; left:0; top:1px; width:26px; height:26px; border-radius:50%; background:var(--green); color:#fff; text-align:center; line-height:26px; font-weight:700; }
+    .warning { padding:14px 16px; margin:14px 0; background:#fff8e8; border-left:4px solid #c98b19; }
+    .tip { padding:14px 16px; margin:14px 0; background:#eef6ff; border-left:4px solid #3478b8; }
+    .checklist li { list-style:'□  '; }
+    footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+    @media (max-width:700px) { main { padding:28px 20px 48px; } nav ol { columns:1; } h1 { font-size:28px; } }
+    @media print { body { background:#fff; } main { max-width:none; padding:0; } nav { break-inside:avoid; } h2 { break-after:avoid; } table { break-inside:auto; } tr { break-inside:avoid; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Panduan Pengguna Pundi</h1>
+    <p class="sub">Aplikasi pencatatan tabungan siswa untuk bendahara dan admin sekolah</p>
+    <div class="meta"><span>Versi 1.1.0</span><span>Windows 10/11 x64</span><span>Bekerja offline</span></div>
+  </header>
+
+  <p class="intro"><strong>Tujuan panduan ini.</strong> Panduan ini menjelaskan cara menyiapkan Pundi, mencatat transaksi, mencetak bukti dan laporan, menjaga cadangan, serta memulihkan data bila diperlukan. Ikuti urutan bagian 1 sampai 4 saat memakai Pundi untuk pertama kali.</p>
+
+  <nav aria-label="Daftar isi">
+    <strong>Daftar isi</strong>
+    <ol>
+      <li><a href="#mengenal">Mengenal Pundi</a></li>
+      <li><a href="#pertama">Menyiapkan Pundi pertama kali</a></li>
+      <li><a href="#harian">Alur kerja harian</a></li>
+      <li><a href="#menu">Panduan setiap menu</a></li>
+      <li><a href="#backup">Cadangan dan pemulihan</a></li>
+      <li><a href="#pin">Kunci aplikasi dengan PIN</a></li>
+      <li><a href="#aturan">Aturan penting data tabungan</a></li>
+      <li><a href="#pintasan">Pintasan keyboard</a></li>
+      <li><a href="#masalah">Jika terjadi masalah</a></li>
+      <li><a href="#checklist">Checklist operator</a></li>
+    </ol>
+  </nav>
+
+  <section id="mengenal">
+    <h2>1 Mengenal Pundi</h2>
+    <p>Pundi adalah aplikasi desktop offline untuk mencatat tabungan siswa. Data disimpan di komputer yang menjalankan Pundi dan tidak dikirim ke internet. Pundi ditujukan untuk satu operator pada satu komputer.</p>
+    <table>
+      <thead><tr><th>Pengguna</th><th>Kegiatan utama</th></tr></thead>
+      <tbody>
+        <tr><td>Bendahara atau operator</td><td>Mencatat setoran dan penarikan, mencetak struk, membuat cadangan, dan menutup kas harian.</td></tr>
+        <tr><td>Kepala atau wali kelas</td><td>Melihat rekap saldo, riwayat transaksi, slip saldo, dan laporan yang dicetak.</td></tr>
+        <tr><td>Admin sekolah</td><td>Mengelola profil sekolah, tahun ajaran, kelas, siswa, impor data, PIN, dan pemulihan.</td></tr>
+      </tbody>
+    </table>
+    <p>Menu utama terdiri dari <strong>Beranda</strong>, <strong>Catat Transaksi</strong>, <strong>Siswa</strong>, <strong>Laporan</strong>, <strong>Tahun Ajaran &amp; Kelas</strong>, <strong>Kenaikan Kelas</strong>, <strong>Impor Data</strong>, <strong>Cadangan</strong>, dan <strong>Pengaturan</strong>. Halaman <strong>Bantuan</strong> dibuka dari tombol Bantuan atau tombol <kbd>F1</kbd>.</p>
+  </section>
+
+  <section id="pertama">
+    <h2>2 Menyiapkan Pundi pertama kali</h2>
+    <ol class="steps">
+      <li><strong>Lengkapi profil sekolah.</strong> Buka <strong>Pengaturan</strong>. Isi nama sekolah, alamat, kota, nama bendahara, dan nama kepala sekolah. Data ini dipakai pada kop struk dan laporan. Logo PNG atau JPEG maksimal 2 MB dapat ditambahkan.</li>
+      <li><strong>Buat tahun ajaran.</strong> Buka <strong>Tahun Ajaran &amp; Kelas</strong>, pilih <strong>Tambah Tahun Ajaran</strong>, lalu isi nama dan tanggal mulai serta selesai. Jadikan periode yang benar sebagai tahun ajaran aktif.</li>
+      <li><strong>Buat kelas.</strong> Setelah tahun ajaran aktif dipilih, tambahkan kelas seperti 7A, 7B, 8A, dan seterusnya. Tingkat dan urutan membantu pengelompokan serta kenaikan kelas.</li>
+      <li><strong>Masukkan siswa.</strong> Tambahkan siswa satu per satu dari menu <strong>Siswa</strong>, atau gunakan <strong>Impor Data</strong> jika daftar siswa sudah tersedia dalam Excel atau CSV.</li>
+      <li><strong>Buat cadangan awal.</strong> Setelah data dasar benar, buka <strong>Cadangan</strong> dan tekan <strong>Cadangkan Sekarang</strong>. Salin juga cadangan ke flashdisk atau media lain.</li>
+    </ol>
+    <h3>Menambah siswa satu per satu</h3>
+    <p>Isi nama, NIS bila ada, alamat bila diperlukan, status, dan kelas pada tahun ajaran aktif. Nomor rekening siswa dibuat otomatis oleh Pundi. Siswa yang sudah memiliki transaksi tidak dapat dihapus; ubah statusnya menjadi <strong>lulus</strong> atau <strong>keluar</strong> bila sudah tidak aktif.</p>
+    <h3>Impor dari Excel atau CSV</h3>
+    <ol>
+      <li>Buka <strong>Impor Data</strong> dan unduh format contoh bila diperlukan.</li>
+      <li>Pilih berkas Excel atau CSV. Pundi mencoba mengenali kolom nama, NIS, kelas, alamat, dan saldo awal.</li>
+      <li>Periksa pemetaan kolom dan pratinjau. Baris bermasalah ditampilkan bersama nomor baris dan alasannya.</li>
+      <li>Bila mengimpor saldo awal, isi tanggal saldo awal serta angka kontrol jumlah siswa dan total saldo bila ingin melakukan pencocokan.</li>
+      <li>Tekan <strong>Terapkan Impor</strong> hanya setelah pratinjau benar. Impor bersifat menyeluruh: bila ada kesalahan yang menggagalkan impor, tidak ada sebagian data yang disimpan.</li>
+    </ol>
+    <div class="warning"><strong>Perhatian:</strong> jangan mengimpor berkas yang berisi data nyata sebelum memastikan nama kolom, kelas, jumlah siswa, dan total saldo sudah benar. Simpan berkas sumber asli sebagai arsip sekolah.</div>
+  </section>
+
+  <section id="harian">
+    <h2>3 Alur kerja harian</h2>
+    <h3>Urutan yang disarankan</h3>
+    <ol class="steps">
+      <li>Buka Pundi dan pastikan tahun ajaran aktif serta tanggal komputer benar.</li>
+      <li>Periksa indikator cadangan di Beranda. Buat cadangan bila belum ada atau sudah lama.</li>
+      <li>Catat setoran dan penarikan dari menu <strong>Catat Transaksi</strong>.</li>
+      <li>Setelah pencatatan selesai, cocokkan kas fisik dengan menu <strong>Laporan &gt; Tutup Kas</strong>.</li>
+      <li>Salin cadangan ke flashdisk atau media lain secara berkala, terutama setelah hari kerja selesai.</li>
+    </ol>
+
+    <h3>Mencatat setoran atau penarikan</h3>
+    <ol>
+      <li>Buka <strong>Catat Transaksi</strong>. Cari siswa berdasarkan sebagian nama, nomor rekening, atau NIS.</li>
+      <li>Pilih siswa dari daftar menggunakan mouse atau tombol panah lalu <kbd>Enter</kbd>.</li>
+      <li>Masukkan nominal rupiah tanpa pecahan. Tombol nominal cepat dapat digunakan untuk mempercepat pengisian.</li>
+      <li>Pilih <strong>Setoran</strong> atau <strong>Penarikan</strong>, periksa tanggal dan keterangan bila ada.</li>
+      <li>Tekan <kbd>Enter</kbd> atau <strong>Simpan Transaksi</strong>. Periksa pesan berhasil dan saldo terbaru.</li>
+      <li>Gunakan <strong>Cetak Struk</strong> bila bukti perlu diberikan kepada siswa.</li>
+    </ol>
+    <p>Setoran hanya dapat dicatat untuk siswa berstatus aktif. Penarikan tidak boleh melebihi saldo. Tanggal boleh tanggal lampau yang sah, tetapi tidak boleh tanggal masa depan.</p>
+
+    <h3>Setoran per kelas</h3>
+    <p>Di Catat Transaksi, pilih <strong>Setoran per Kelas</strong>. Pilih kelas, isi nominal pada baris siswa yang menyetor, dan biarkan siswa yang tidak menyetor tetap kosong. Tombol <kbd>Enter</kbd> atau panah bawah memindahkan fokus ke baris berikutnya. Semua baris yang diisi disimpan sebagai satu operasi; bila satu baris gagal, seluruh setoran tidak disimpan.</p>
+
+    <h3>Biaya administrasi per kelas</h3>
+    <p>Gunakan tombol <strong>Biaya Adm</strong> pada Catat Transaksi bila sekolah menerapkan potongan administrasi. Pilih kelas, isi nominal dan periode, lalu tinjau daftar siswa yang akan dipotong. Siswa nonaktif, siswa yang saldonya kurang, dan siswa yang sudah dipotong pada periode yang sama akan dilewati. Biaya administrasi mengurangi saldo siswa, tetapi tidak dihitung sebagai uang kas setoran atau penarikan.</p>
+
+    <h3>Mengoreksi transaksi yang salah</h3>
+    <ol>
+      <li>Buka riwayat siswa dari menu <strong>Siswa</strong> atau buka transaksi dari laporan.</li>
+      <li>Pilih <strong>Koreksi</strong> pada transaksi yang salah.</li>
+      <li>Tulis alasan koreksi minimal 3 karakter, misalnya <em>Nominal salah input</em>.</li>
+      <li>Periksa transaksi pembalik yang dibuat. Transaksi lama tetap terlihat sebagai jejak audit.</li>
+    </ol>
+    <div class="warning"><strong>Jangan menghapus atau mengubah transaksi lama.</strong> Pundi memakai transaksi pembalik agar riwayat dan saldo tetap dapat ditelusuri.</div>
+  </section>
+
+  <section id="menu">
+    <h2>4 Panduan setiap menu</h2>
+    <h3>Beranda</h3>
+    <p>Menampilkan ringkasan kas hari ini, grafik ringkas, transaksi terbaru, status cadangan, serta tombol menuju pencatatan transaksi. Gunakan Beranda sebagai pemeriksaan singkat sebelum mulai bekerja.</p>
+    <h3>Siswa dan Buku Besar</h3>
+    <p>Gunakan menu <strong>Siswa</strong> untuk mencari, menambah, mengubah, melihat status, dan melihat saldo siswa. Buka buku besar siswa untuk melihat riwayat transaksi berurutan, saldo berjalan, filter tanggal, koreksi, serta cetak atau simpan PDF.</p>
+    <h3>Laporan</h3>
+    <table>
+      <thead><tr><th>Bagian</th><th>Kegunaan</th></tr></thead>
+      <tbody>
+        <tr><td>Rekap per Kelas</td><td>Melihat jumlah siswa, total setoran, total penarikan, dan total saldo per kelas.</td></tr>
+        <tr><td>Rekap per Siswa</td><td>Melihat nomor rekening, nama, kelas, setoran, penarikan, dan saldo akhir siswa.</td></tr>
+        <tr><td>Transaksi</td><td>Memfilter transaksi berdasarkan tanggal, jenis, kelas, nama atau nomor siswa. Hasil dapat dicetak, diekspor ke Excel, atau dibuka struknya.</td></tr>
+        <tr><td>Rekap Bulanan</td><td>Melihat setoran, penarikan, jumlah transaksi, dan saldo akhir per bulan, termasuk bulan tanpa transaksi.</td></tr>
+        <tr><td>Slip Saldo</td><td>Membuat pratinjau slip saldo siswa dalam satu kelas dengan saldo dan transaksi terakhir.</td></tr>
+        <tr><td>Tutup Kas</td><td>Membandingkan kas seharusnya dengan uang fisik dan menampilkan selisih lebih, kurang, atau sesuai.</td></tr>
+      </tbody>
+    </table>
+    <p>Untuk laporan dalam jumlah besar, gunakan <strong>Ekspor Excel</strong> atau cetak/PDF. Angka ringkasan tetap menghitung seluruh transaksi yang cocok dengan filter.</p>
+    <h3>Tahun Ajaran dan Kelas</h3>
+    <p>Buat periode akademik, aktifkan satu tahun ajaran, dan kelola kelasnya. Mengaktifkan tahun ajaran baru tidak mengubah data transaksi atau riwayat tahun ajaran sebelumnya.</p>
+    <h3>Kenaikan Kelas dan Kelulusan</h3>
+    <p>Pilih kelas asal, tentukan kelas tujuan untuk siswa, lalu tinjau perubahan sebelum menerapkan. Siswa kelas akhir dapat ditandai lulus. Saldo tetap ikut pada siswa dan riwayat penempatan kelas lama tetap tersimpan.</p>
+    <h3>Cadangan</h3>
+    <p>Membuat cadangan manual, melihat daftar cadangan otomatis, menyalin cadangan ke folder luar atau flashdisk, dan memulihkan data dari berkas SQLite yang sah.</p>
+    <h3>Pengaturan</h3>
+    <p>Mengelola profil sekolah, logo, tema Putih/Hijau/Biru/Ungu/Grafit, ukuran struk 58 mm/80 mm/A6, PIN aplikasi, riwayat aktivitas, dan pemeriksaan integritas saldo.</p>
+    <h3>Bantuan</h3>
+    <p>Berisi panduan singkat di dalam aplikasi, pintasan keyboard, versi aplikasi, dan keterangan bahwa Pundi bekerja offline.</p>
+  </section>
+
+  <section id="backup">
+    <h2>5 Cadangan dan pemulihan</h2>
+    <h3>Membuat cadangan</h3>
+    <ol>
+      <li>Buka menu <strong>Cadangan</strong>.</li>
+      <li>Tekan <strong>Cadangkan Sekarang</strong> untuk membuat cadangan di komputer.</li>
+      <li>Tekan <strong>Salin ke flashdisk...</strong>, pilih folder tujuan, lalu tunggu pesan berhasil.</li>
+      <li>Jangan mencabut flashdisk sebelum dialog pemilihan folder selesai dan pesan berhasil tampil.</li>
+    </ol>
+    <p>Pundi juga dapat membuat cadangan otomatis ketika aplikasi dibuka sesuai pengaturan. Cadangan otomatis tidak menggantikan kebiasaan menyalin ke media lain.</p>
+    <h3>Memulihkan data</h3>
+    <ol>
+      <li>Buka <strong>Cadangan</strong>, lalu pilih <strong>Pulihkan dari berkas...</strong>.</li>
+      <li>Pilih berkas cadangan SQLite yang benar. Pundi memvalidasi isi dan strukturnya.</li>
+      <li>Baca peringatan bahwa data saat ini akan diganti, lalu tekan <strong>Pulihkan Sekarang</strong> bila sudah yakin.</li>
+      <li>Pundi membuat cadangan pengaman dari data saat ini sebelum pemulihan dan memuat ulang aplikasi.</li>
+    </ol>
+    <div class="warning"><strong>Pemulihan menghapus perubahan setelah tanggal cadangan.</strong> Buat cadangan terbaru sebelum memulihkan dan simpan berkas cadangan di tempat yang aman.</div>
+  </section>
+
+  <section id="pin">
+    <h2>6 Kunci aplikasi dengan PIN</h2>
+    <p>PIN bersifat opsional dan digunakan untuk mencegah orang lain membuka data tabungan pada komputer yang sama.</p>
+    <ol>
+      <li>Buka <strong>Pengaturan</strong> dan bagian keamanan aplikasi.</li>
+      <li>Pilih untuk mengaktifkan PIN, masukkan PIN 6 angka, lalu konfirmasi.</li>
+      <li>Simpan kode pemulihan yang ditampilkan satu kali di tempat aman dan terpisah dari komputer.</li>
+      <li>Saat Pundi terkunci, masukkan PIN untuk membuka akses.</li>
+    </ol>
+    <p>PIN yang seluruh angkanya sama atau berurutan ditolak. Lima percobaan salah memicu jeda yang semakin panjang. Bila PIN lupa, gunakan kode pemulihan; kode tersebut hangus setelah dipakai dan diganti dengan kode baru.</p>
+    <div class="tip"><strong>Catatan keamanan:</strong> PIN bukan pengganti cadangan. Orang yang memiliki akses penuh ke berkas komputer masih dapat merusak atau menghapus data aplikasi. Selalu simpan salinan cadangan di media lain.</div>
+  </section>
+
+  <section id="aturan">
+    <h2>7 Aturan penting data tabungan</h2>
+    <table>
+      <thead><tr><th>Aturan</th><th>Penjelasan</th></tr></thead>
+      <tbody>
+        <tr><td>Nominal</td><td>Selalu bilangan bulat rupiah. Contoh: Rp 25.000, bukan Rp 25.000,50.</td></tr>
+        <tr><td>Tanggal</td><td>Tanggal harus benar-benar ada di kalender dan setoran/penarikan tidak boleh memakai tanggal masa depan.</td></tr>
+        <tr><td>Setoran</td><td>Hanya siswa aktif yang dapat menerima setoran.</td></tr>
+        <tr><td>Penarikan</td><td>Nominal tidak boleh melebihi saldo. Siswa lulus atau keluar masih dapat menarik sisa saldo.</td></tr>
+        <tr><td>Koreksi</td><td>Transaksi lama tidak diubah atau dihapus. Koreksi selalu dicatat sebagai transaksi pembalik dengan alasan.</td></tr>
+        <tr><td>Saldo</td><td>Saldo berjalan dihitung dari seluruh transaksi siswa. Gunakan Periksa Sekarang di Pengaturan bila ingin melakukan pemeriksaan integritas.</td></tr>
+        <tr><td>Privasi</td><td>Jangan mengirim basis data, berkas cadangan, atau daftar siswa melalui kanal yang tidak aman.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="pintasan">
+    <h2>8 Pintasan keyboard</h2>
+    <table>
+      <thead><tr><th>Pintasan</th><th>Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Ctrl + K</kbd></td><td>Masuk ke Catat Transaksi dan mulai mencari siswa.</td></tr>
+        <tr><td><kbd>Alt + 1</kbd> sampai <kbd>Alt + 9</kbd></td><td>Pindah ke menu utama sesuai urutan di bilah samping.</td></tr>
+        <tr><td><kbd>F1</kbd></td><td>Membuka halaman Bantuan.</td></tr>
+        <tr><td><kbd>Panah Atas/Bawah</kbd> lalu <kbd>Enter</kbd></td><td>Memilih siswa dari hasil pencarian.</td></tr>
+        <tr><td><kbd>S</kbd> atau <kbd>T</kbd></td><td>Memilih Setoran atau Penarikan pada kolom nominal yang masih kosong.</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>Menyimpan transaksi dari kolom nominal atau berpindah ke baris berikutnya pada setoran per kelas.</td></tr>
+        <tr><td><kbd>Ctrl + P</kbd></td><td>Membuka pratinjau struk transaksi terakhir.</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Mundur satu langkah atau menutup dialog.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="masalah">
+    <h2>9 Jika terjadi masalah</h2>
+    <table>
+      <thead><tr><th>Masalah</th><th>Yang perlu dilakukan</th></tr></thead>
+      <tbody>
+        <tr><td>Siswa tidak muncul saat dicari</td><td>Periksa ejaan nama/nomor, status siswa, dan penempatan pada kelas tahun ajaran aktif. Untuk setoran, siswa harus berstatus aktif.</td></tr>
+        <tr><td>Setoran ditolak</td><td>Periksa status siswa, nominal harus lebih dari nol, dan tanggal tidak boleh masa depan.</td></tr>
+        <tr><td>Penarikan ditolak</td><td>Periksa saldo siswa dan pastikan nominal penarikan tidak lebih besar dari saldo.</td></tr>
+        <tr><td>Saldo laporan terasa berbeda</td><td>Pastikan filter tanggal, kelas, dan jenis transaksi benar. Jalankan <strong>Pengaturan &gt; Periksa Sekarang</strong> untuk pemeriksaan integritas.</td></tr>
+        <tr><td>Data terbaru hilang setelah pemulihan</td><td>Pemulihan memang mengembalikan keadaan pada waktu cadangan. Cari cadangan terbaru atau gunakan cadangan pengaman sebelum pemulihan.</td></tr>
+        <tr><td>Struk tidak sesuai ukuran kertas</td><td>Pilih ukuran 58 mm, 80 mm, atau A6 di Pengaturan, lalu periksa pratinjau dan pengaturan printer Windows.</td></tr>
+        <tr><td>Aplikasi tidak dapat dibuka</td><td>Jangan menghapus folder data. Catat pesan yang tampil, pastikan Windows sudah selesai memperbarui aplikasi, dan hubungi pendamping dengan menyertakan waktu kejadian tanpa mengirim data siswa.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="checklist">
+    <h2>10 Checklist operator</h2>
+    <h3>Setiap hari</h3>
+    <ul class="checklist">
+      <li>Periksa tanggal dan tahun ajaran aktif.</li>
+      <li>Periksa status cadangan di Beranda.</li>
+      <li>Catat transaksi berdasarkan bukti atau setoran yang diterima.</li>
+      <li>Cetak atau serahkan struk bila diperlukan.</li>
+      <li>Cocokkan kas fisik melalui Tutup Kas.</li>
+      <li>Salin cadangan ke flashdisk atau media lain.</li>
+    </ul>
+    <h3>Setiap pergantian tahun ajaran</h3>
+    <ul class="checklist">
+      <li>Buat tahun ajaran baru dan kelas-kelasnya.</li>
+      <li>Buat cadangan sebelum memindahkan siswa.</li>
+      <li>Gunakan Kenaikan Kelas untuk memindahkan siswa dan menandai kelulusan.</li>
+      <li>Periksa beberapa saldo dan riwayat kelas setelah penerapan.</li>
+    </ul>
+    <h3>Sebelum menyerahkan laporan</h3>
+    <ul class="checklist">
+      <li>Periksa filter tanggal, tahun ajaran, kelas, dan jenis transaksi.</li>
+      <li>Jalankan pemeriksaan integritas saldo.</li>
+      <li>Bandingkan total laporan dengan catatan kas.</li>
+      <li>Simpan PDF atau Excel dengan nama dan periode yang jelas.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><strong>Pundi 1.1.0</strong> bekerja offline di komputer sekolah. Fitur pinjaman, bunga, integrasi bank, sinkronisasi cloud, aplikasi seluler, dan multi-operator bukan bagian dari versi ini.</p>
+    <p>Dokumen panduan ini dapat dicetak dari browser dengan menu Print atau tombol <kbd>Ctrl + P</kbd>.</p>
+  </footer>
+</main>
+</body>
+</html>

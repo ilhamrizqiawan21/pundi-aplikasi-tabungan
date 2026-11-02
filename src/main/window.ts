@@ -14,7 +14,10 @@ export function getMainWindow(): BrowserWindow | null {
   return mainWindow;
 }
 
-const iconFile = path.join(__dirname, '../../build/icon.png');
+const iconFile = path.join(
+  __dirname,
+  `../../build/${process.platform === 'win32' ? 'icon.ico' : 'icon.png'}`,
+);
 const indexFile = path.join(__dirname, '../../dist/index.html');
 
 /** Konfigurasi URL sah; server dev hanya dipercaya pada aplikasi yang belum dipaketkan. */

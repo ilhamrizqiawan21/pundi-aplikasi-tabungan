@@ -144,6 +144,21 @@ describe('SiswaService (CAP-03)', () => {
     }
   });
 
+  it('dapat memuat lebih dari 100 siswa saat diminta untuk setoran massal', () => {
+    const kelasList = akademikSvc.kelasDaftar();
+    expect(kelasList.ok).toBe(true);
+    if (!kelasList.ok) return;
+
+    const kelas7A = kelasList.data.find((k) => k.nama === '7A')!;
+    for (let i = 1; i <= 101; i += 1) {
+      siswaSvc.simpan({ nama: `Siswa Setoran ${i.toString().padStart(3, '0')}`, status: 'aktif', kelas_id: kelas7A.id });
+    }
+
+    const hasil = siswaSvc.cari('', kelas7A.id, 'aktif', 500);
+    expect(hasil.ok).toBe(true);
+    if (hasil.ok) expect(hasil.data).toHaveLength(101);
+  });
+
   it('menolak penghapusan siswa yang memiliki riwayat transaksi (CAP-03)', () => {
     const s = siswaSvc.simpan({ nama: 'Gilang Ramadhan', status: 'aktif' });
     if (!s.ok) return;

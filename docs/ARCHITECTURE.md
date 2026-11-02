@@ -44,7 +44,7 @@ flowchart LR
 ## 3. Model proses dan keamanan (NFR-01, NFR-07)
 
 - Jendela utama: `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`. Jendela cetak tersembunyi (`buatJendelaCetak` di `print/printer.ts`): `javascript: false`, tanpa preload, sesi terpisah dan sementara.
-- **Tidak memakai `http://127.0.0.1`.** Halaman dimuat lewat protokol khusus aplikasi (`pundi-app://`) atau `file://` dari paket. Ini menghapus seluruh kelas masalah pencocokan origin yang ditemukan pada PIB (`startsWith(origin)`); bila suatu saat perlu membandingkan URL, pakai `new URL(url).origin === origin`, bukan awalan teks.
+- **Tidak memakai `http://127.0.0.1`.** Halaman dimuat lewat protokol khusus aplikasi (`pundi-app://app/`) atau `file://` dari paket. Origin custom protocol dikunci ke host `app`; aset dipetakan dengan pemeriksaan containment ke folder `dist`, sehingga host asing dan traversal tidak dipercaya. Ini menghapus seluruh kelas masalah pencocokan origin yang ditemukan pada PIB (`startsWith(origin)`); bila suatu saat perlu membandingkan URL, pakai `new URL(url).origin === origin`, bukan awalan teks.
 - Sesi memblokir semua permintaan keluar; navigasi dan jendela baru ditolak; semua permintaan izin ditolak. Pada jendela cetak, semua permintaan selain `data:` dibatalkan, sehingga HTML (termasuk yang dikirim renderer lewat `cetak.html`) tidak dapat memuat sumber luar. Terbukti oleh uji alur `jendela.spec.ts` yang memakai jendela biasa sebagai kontrol.
 - Renderer **tidak pernah** mengirim jalur berkas. Dialog buka/simpan dibuka oleh main, hasilnya berupa token sementara yang kedaluwarsa 1 jam sejak terakhir dipakai (diperpanjang tiap dipakai; token kedaluwarsa dibersihkan saat token baru dibuat). Filter ekstensi dialog dibatasi `xlsx`, `csv`, `sqlite`. Nilai `folder_backup`, `pin_hash`, dan `logo_rel_path` tidak diterima dari renderer; bila fitur terkait dibuat, jalurnya dipilih lewat dialog di main dan hash PIN dibuat di main.
 - Setiap penangan IPC memverifikasi pengirim (`event.senderFrame`) dan memvalidasi argumen dengan `zod`; setiap penangan yang menerima masukan punya skema (penangan tanpa argumen, mis. `integritas.periksa` dan `backup.terakhir`, tidak memerlukannya). Tanggal divalidasi sebagai tanggal kalender (`tanggalKalenderValid`), nominal sebagai bilangan bulat aman. Galat zod hanya mengembalikan pesan isu pertama; galat tak terduga dikembalikan sebagai `DATABASE_ERROR` generik (pesan mentah SQL atau jalur tidak sampai ke renderer) dan hanya kodenya yang dicatat di log.
@@ -91,6 +91,8 @@ Semua nama diawali domain, argumen dan hasil didefinisikan sebagai skema `zod` d
 | `integritas.periksa` | CAP-17 |
 | `pengaturan.baca`, `pengaturan.simpan` | CAP-01, 15, 16 |
 
+`siswa.cari` memakai batas hasil 100 secara bawaan. Alur setoran massal meminta batas 500 (sesuai CAP-19); nilai IPC dibatasi skema `zod` pada rentang 1 sampai 500.
+
 ## 6. Buku besar (inti)
 
 Alur `transaksi.tarik(siswaId, jumlah, tanggal, keterangan?)` dalam **satu transaksi SQL**:
@@ -125,7 +127,7 @@ Folder data dipisah dari folder program. Uninstall tidak menghapus data kecuali 
 | Penandatanganan | Tidak ditandatangani (SmartScreen akan memperingatkan); sertifikat ditunda | **Wajib** tanda tangan Developer ID dan **notarisasi** agar Gatekeeper tidak memblokir |
 | Data | `%APPDATA%` | `~/Library/Application Support` |
 
-Kode aplikasi sama untuk keduanya; yang berbeda hanya build dan penandatanganan. Jalur file memakai `path` dan `app.getPath`, tidak ada jalur Windows yang ditulis mati. Nama installer diambil dari `version` di `package.json`; tag rilis harus sama (`v0.1.0` untuk `0.1.0`).
+Kode aplikasi sama untuk keduanya; yang berbeda hanya build dan penandatanganan. Jalur file memakai `path` dan `app.getPath`, tidak ada jalur Windows yang ditulis mati. Nama installer diambil dari `version` di `package.json`; tag rilis harus sama (`v1.1.0` untuk `1.1.0`).
 
 ## 9. Spike (harus dibuktikan sebelum bergantung)
 

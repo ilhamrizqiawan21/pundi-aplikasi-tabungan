@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { isTrustedUrl, isTrustedSender, type TrustedConfig } from './security.js';
+import { isTrustedUrl, isTrustedSender, resolvePundiAppAsset, type TrustedConfig } from './security.js';
 
 const indexFile = path.resolve('dist', 'index.html');
 const indexUrl = pathToFileURL(indexFile).toString();
@@ -29,6 +29,20 @@ describe('isTrustedUrl (NFR-07)', () => {
     expect(isTrustedUrl('http://localhost:5173.jahat.com/', dev)).toBe(false);
     expect(isTrustedUrl('http://localhost:5174/', dev)).toBe(false);
     expect(isTrustedUrl('http://localhost:5173@jahat.com/', dev)).toBe(false);
+  });
+
+  it('protokol pundi-app hanya menerima origin internal yang tetap', () => {
+    expect(isTrustedUrl('pundi-app://app/', prod)).toBe(true);
+    expect(isTrustedUrl('pundi-app://jahat/', prod)).toBe(false);
+    expect(isTrustedUrl('pundi-app://app.evil/', prod)).toBe(false);
+    expect(isTrustedUrl('pundi-app://app:443/', prod)).toBe(false);
+  });
+
+  it('protokol pundi-app menolak traversal saat memetakan aset', () => {
+    const distDir = path.resolve('dist');
+    expect(resolvePundiAppAsset('pundi-app://app/assets/index.js', distDir)).toBe(path.join(distDir, 'assets', 'index.js'));
+    expect(resolvePundiAppAsset('pundi-app://app/%2e%2e%2f%2e%2e%2frahasia.sqlite', distDir)).toBeNull();
+    expect(resolvePundiAppAsset('pundi-app://jahat/assets/index.js', distDir)).toBeNull();
   });
 });
 

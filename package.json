@@ -1,12 +1,13 @@
 {
   "name": "pundi",
-  "version": "0.2.0",
+  "version": "1.1.0",
   "description": "Aplikasi pencatatan tabungan siswa offline",
   "main": "dist-electron/main/index.js",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/dev.mjs",
+    "dev:renderer": "vite --host 127.0.0.1",
     "build:renderer": "vite build",
     "build:main": "tsc -p tsconfig.node.json && npm run build:preload",
     "build": "npm run build:renderer && npm run build:main",

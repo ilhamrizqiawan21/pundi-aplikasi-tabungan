@@ -32,6 +32,7 @@ export const SiswaCariSchema = z.object({
   query: z.string().default(''),
   kelasId: z.number().int().positive().optional(),
   status: StatusSiswaSchema.optional(),
+  batas: z.number().int().min(1).max(500).default(100),
 });
 
 export const SiswaSimpanSchema = z.object({

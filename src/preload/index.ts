@@ -3,8 +3,8 @@ import type { PundiApi } from '../shared/types.js';
 
 const api: PundiApi = {
   // Siswa
-  siswaCari: (query, kelasId, status) =>
-    ipcRenderer.invoke('siswa.cari', { query, kelasId, status }),
+  siswaCari: (query, kelasId, status, batas) =>
+    ipcRenderer.invoke('siswa.cari', { query, kelasId, status, batas }),
   siswaDetail: (id) => ipcRenderer.invoke('siswa.detail', { id }),
   siswaSimpan: (data) => ipcRenderer.invoke('siswa.simpan', data),
   siswaHapus: (id) => ipcRenderer.invoke('siswa.hapus', { id }),

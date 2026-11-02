@@ -124,6 +124,22 @@ describe('rutinitas harian bendahara', () => {
     expect(r.ok && r.data.map((s) => s.siswa_id)).toEqual([ids[1]]);
   });
 
+  it('slip saldo memakai saldo berjalan kronologis untuk transaksi lampau', () => {
+    expect(ledger.setor({ siswa_id: ids[0], nominal: 100000, tanggal: '2026-03-10' }).ok).toBe(true);
+    expect(ledger.tarik({ siswa_id: ids[0], nominal: 40000, tanggal: '2026-03-20' }).ok).toBe(true);
+    expect(ledger.setor({ siswa_id: ids[0], nominal: 20000, tanggal: '2026-03-05' }).ok).toBe(true);
+
+    const r = laporan.slipSaldo({ siswaId: ids[0] });
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.data[0].transaksi.map((t) => [t.tanggal, t.saldo_setelah])).toEqual([
+        ['2026-03-05', 20000],
+        ['2026-03-10', 120000],
+        ['2026-03-20', 80000],
+      ]);
+    }
+  });
+
   it('HTML slip dan berita acara meng-escape data (NFR-01)', () => {
     const profilLengkap = { ...profil, alamat: '<script>Alamat</script>', kota: 'Kota Fiktif', logo_rel_path: 'data:image/png;base64,ZmFrZQ==' };
     const slip = generateSlipSaldoHtml(
