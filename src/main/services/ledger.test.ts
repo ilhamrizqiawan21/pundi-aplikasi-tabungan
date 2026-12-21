@@ -301,5 +301,5 @@ describe('LedgerService (Buku Besar & Properti Invarian)', () => {
       expect(periksaRes.data.selisih.length).toBe(0);
       expect(periksaRes.data.total_siswa_diperiksa).toBeGreaterThanOrEqual(5);
     }
-  });
+  }, 30_000); // 500 transaksi SQLite di disk dapat melampaui batas bawaan pada runner Windows.
 });

@@ -388,7 +388,17 @@
 
 @media (max-height: 599px) {
   .app-sidebar:is(.ciut, :not(.ciut)) .brand-header { padding-top: 4px; padding-bottom: 2px; }
-  .app-sidebar:is(.ciut, :not(.ciut)) .nav-item { padding-top: 1px; padding-bottom: 1px; }
+  .app-sidebar:is(.ciut, :not(.ciut)) .sidebar-nav { padding-block: var(--space-1); }
+  .app-sidebar:is(.ciut, :not(.ciut)) .nav-grup + .nav-grup {
+    margin-top: var(--space-1);
+    padding-top: var(--space-1);
+  }
+  /* Padding dan ikon yang lebih kecil saja tidak mengurangi tinggi minimum sembilan tombol. */
+  .app-sidebar:is(.ciut, :not(.ciut)) .nav-item {
+    min-height: 32px;
+    padding-block: 1px;
+  }
+  .app-sidebar:is(.ciut, :not(.ciut)) .sidebar-footer { padding-block: var(--space-1); }
   .app-sidebar:is(.ciut, :not(.ciut)) .sidebar-backup-card { padding: 4px; gap: 4px; }
 }
 

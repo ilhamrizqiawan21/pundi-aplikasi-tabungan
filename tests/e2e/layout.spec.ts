@@ -183,15 +183,31 @@ test.describe('ketepatan tata letak', () => {
   // Minimum jendela dilepas hanya di uji ini agar ukuran efektif itu bisa ditiru.
   for (const [w, h, ket] of [[1093, 560, '1366x768 @125%'], [1024, 520, '1366x768 @133% (tinggi terpakai taskbar)']] as Array<[number, number, string]>) {
     test(`ruang efektif ${ket}: tidak ada yang rusak`, async () => {
-      await s.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setMinimumSize(0, 0));
-      await ukur(w, h);
-      for (const m of ['Beranda', 'Catat Transaksi', 'Siswa', 'Laporan', 'Pengaturan']) {
-        await s.page.locator('nav').getByRole('button', { name: m }).click();
-        await s.page.waitForTimeout(300);
-        await foto(`skala-${w}x${h}-${m.replace(/\W+/g, '-')}`);
-        expect.soft(await periksa(), `${m} @${ket}`).toEqual(BERSIH);
+      const minimum = await s.app.evaluate(({ BrowserWindow }) => {
+        const win = BrowserWindow.getAllWindows()[0];
+        const ukuranAwal = win.getMinimumSize();
+        win.setMinimumSize(0, 0);
+        return ukuranAwal;
+      });
+      try {
+        await ukur(w, h);
+        const nav = s.page.getByRole('navigation', { name: 'Menu utama' });
+        await expect(nav.getByRole('button')).toHaveCount(MENU.length);
+        await expect.poll(
+          () => nav.evaluate((e) => e.scrollHeight - e.clientHeight),
+          { message: 'Semua tombol menu muat tanpa menggulir bilah samping' },
+        ).toBeLessThanOrEqual(1);
+        for (const m of ['Beranda', 'Catat Transaksi', 'Siswa', 'Laporan', 'Pengaturan']) {
+          await nav.getByRole('button', { name: m }).click();
+          await s.page.waitForTimeout(300);
+          await foto(`skala-${w}x${h}-${m.replace(/\W+/g, '-')}`);
+          expect.soft(await periksa(), `${m} @${ket}`).toEqual(BERSIH);
+        }
+      } finally {
+        await s.app.evaluate(({ BrowserWindow }, [lebar, tinggi]) => {
+          BrowserWindow.getAllWindows()[0].setMinimumSize(lebar, tinggi);
+        }, minimum);
       }
-      await s.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setMinimumSize(1024, 680));
     });
   }
 
